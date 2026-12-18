@@ -1,0 +1,720 @@
+/* Eudic Custom Translation API Switcher & Manager Styles */
+:root {
+  --ecta-bg: #ffffff;
+  --ecta-bg-subtle: #f5f7fa;
+  --ecta-bg-hover: #eef2f8;
+  --ecta-border: #dfe3eb;
+  --ecta-text: #1f2329;
+  --ecta-text-secondary: #646a73;
+  --ecta-primary: #2b6cb0;
+  --ecta-primary-hover: #1e4e8c;
+  --ecta-primary-bg: rgba(43, 108, 176, 0.1);
+  --ecta-success: #16a34a;
+  --ecta-success-bg: rgba(22, 163, 74, 0.12);
+  --ecta-danger: #dc2626;
+  --ecta-danger-bg: rgba(220, 38, 38, 0.1);
+  --ecta-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --ecta-modal-overlay: rgba(15, 23, 42, 0.45);
+  --ecta-input-bg: #ffffff;
+}
+
+html[class*="dark"] {
+  --ecta-bg: #1f2024;
+  --ecta-bg-subtle: #282a30;
+  --ecta-bg-hover: #32353d;
+  --ecta-border: #3a3d46;
+  --ecta-text: #e6e8ee;
+  --ecta-text-secondary: #9aa0ac;
+  --ecta-primary: #4c9aff;
+  --ecta-primary-hover: #6cb0ff;
+  --ecta-primary-bg: rgba(76, 154, 255, 0.16);
+  --ecta-success: #4ade80;
+  --ecta-success-bg: rgba(74, 222, 128, 0.14);
+  --ecta-danger: #f87171;
+  --ecta-danger-bg: rgba(248, 113, 113, 0.15);
+  --ecta-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+  --ecta-modal-overlay: rgba(0, 0, 0, 0.65);
+  --ecta-input-bg: #16171a;
+}
+
+html[class*="sepia"] {
+  --ecta-bg: #f7f0e5;
+  --ecta-bg-subtle: #efe6d6;
+  --ecta-bg-hover: #e6dbc8;
+  --ecta-border: #d8ccb8;
+  --ecta-text: #2c241b;
+  --ecta-text-secondary: #6e6253;
+  --ecta-primary: #8c5a2b;
+  --ecta-primary-hover: #70451d;
+  --ecta-primary-bg: rgba(140, 90, 43, 0.12);
+  --ecta-input-bg: #fbf6ee;
+}
+
+html[class*="green"] {
+  --ecta-bg: #cbeecd;
+  --ecta-bg-subtle: #bde4c0;
+  --ecta-bg-hover: #b0dbb3;
+  --ecta-border: #9bc99e;
+  --ecta-text: #1b2e1d;
+  --ecta-text-secondary: #4a6b4d;
+  --ecta-primary: #1f7a44;
+  --ecta-primary-hover: #165c32;
+  --ecta-primary-bg: rgba(31, 122, 68, 0.13);
+  --ecta-input-bg: #d7f4d9;
+}
+
+/* Toolbar / Language Bar Switcher Pill */
+.lang-container {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lang-container .ecta-switcher-wrap {
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+.ecta-switcher-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  z-index: 90;
+  flex-shrink: 0;
+}
+
+.ecta-pill-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ecta-border);
+  background: var(--ecta-bg);
+  border-radius: 6px;
+  height: 28px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ecta-pill-group:hover {
+  border-color: var(--ecta-primary);
+}
+
+.ecta-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
+  color: var(--ecta-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  border-radius: 5px 0 0 5px;
+  max-width: 210px;
+  white-space: nowrap;
+}
+
+.ecta-pill-btn:hover {
+  background: var(--ecta-bg-hover);
+}
+
+.ecta-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ecta-primary);
+  flex-shrink: 0;
+}
+
+.ecta-pill-dot.is-free {
+  background: var(--ecta-success);
+}
+
+.ecta-pill-dot.is-multi {
+  background: #8b5cf6;
+}
+
+.ecta-pill-dot.is-default {
+  background: var(--ecta-text-secondary);
+}
+
+.ecta-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecta-pill-caret {
+  font-size: 10px;
+  color: var(--ecta-text-secondary);
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+.ecta-pill-gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 27px;
+  border: none;
+  border-left: 1px solid var(--ecta-border);
+  background: transparent;
+  color: var(--ecta-text-secondary);
+  cursor: pointer;
+  outline: none;
+  border-radius: 0 5px 5px 0;
+  font-size: 13px;
+  padding: 0;
+}
+
+.ecta-pill-gear:hover {
+  background: var(--ecta-bg-hover);
+  color: var(--ecta-primary);
+}
+
+/* Compact adjustments inside Mouse Pop-up Capture window */
+.container.capture .ecta-switcher-wrap {
+  margin-right: 4px;
+  margin-left: 4px;
+}
+
+.container.capture .ecta-pill-btn {
+  max-width: 155px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+/* Dropdown Menu */
+.ecta-dropdown {
+  position: fixed;
+  min-width: 275px;
+  max-width: 330px;
+  max-height: min(440px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  background: var(--ecta-bg);
+  border: 1px solid var(--ecta-border);
+  border-radius: 9px;
+  box-shadow: var(--ecta-shadow);
+  z-index: 99990;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ecta-text);
+}
+
+.ecta-dd-header {
+  padding: 8px 12px;
+  background: var(--ecta-bg-subtle);
+  border-bottom: 1px solid var(--ecta-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ecta-text-secondary);
+}
+
+.ecta-dd-body {
+  overflow-y: auto;
+  padding: 5px 0;
+  flex: 1;
+}
+
+.ecta-dd-section-title {
+  padding: 6px 12px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ecta-text-secondary);
+}
+
+.ecta-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  cursor: pointer;
+  gap: 8px;
+  transition: background 0.12s ease;
+}
+
+.ecta-dd-item:hover {
+  background: var(--ecta-bg-hover);
+}
+
+.ecta-dd-item.is-active {
+  background: var(--ecta-primary-bg);
+}
+
+.ecta-dd-item-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ecta-dd-radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ecta-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ecta-dd-item.is-active .ecta-dd-radio {
+  border-color: var(--ecta-primary);
+}
+
+.ecta-dd-item.is-active .ecta-dd-radio::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ecta-primary);
+}
+
+.ecta-dd-name-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ecta-dd-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ecta-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecta-dd-sub {
+  font-size: 11px;
+  color: var(--ecta-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecta-dd-badge {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ecta-bg-subtle);
+  border: 1px solid var(--ecta-border);
+  color: var(--ecta-text-secondary);
+  flex-shrink: 0;
+}
+
+.ecta-dd-check {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--ecta-primary);
+  flex-shrink: 0;
+}
+
+.ecta-dd-divider {
+  height: 1px;
+  background: var(--ecta-border);
+  margin: 4px 0;
+}
+
+.ecta-dd-footer {
+  padding: 7px 10px;
+  border-top: 1px solid var(--ecta-border);
+  background: var(--ecta-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ecta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--ecta-border);
+  background: var(--ecta-bg);
+  color: var(--ecta-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.12s ease;
+  white-space: nowrap;
+}
+
+.ecta-btn:hover {
+  background: var(--ecta-bg-hover);
+  border-color: var(--ecta-primary);
+}
+
+.ecta-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ecta-btn-primary {
+  background: var(--ecta-primary);
+  border-color: var(--ecta-primary);
+  color: #ffffff;
+}
+
+.ecta-btn-primary:hover {
+  background: var(--ecta-primary-hover);
+  border-color: var(--ecta-primary-hover);
+  color: #ffffff;
+}
+
+.ecta-btn-danger {
+  color: var(--ecta-danger);
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.ecta-btn-danger:hover {
+  background: var(--ecta-danger-bg);
+  border-color: var(--ecta-danger);
+}
+
+.ecta-btn-sm {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* Modal Overlay & Manager Dialog */
+.ecta-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--ecta-modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99995;
+  padding: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ecta-text);
+}
+
+.ecta-modal {
+  width: min(820px, 100%);
+  height: min(610px, calc(100vh - 24px));
+  background: var(--ecta-bg);
+  border: 1px solid var(--ecta-border);
+  border-radius: 11px;
+  box-shadow: var(--ecta-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ecta-modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ecta-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ecta-bg-subtle);
+}
+
+.ecta-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ecta-modal-close {
+  border: none;
+  background: transparent;
+  color: var(--ecta-text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.ecta-modal-close:hover {
+  background: var(--ecta-bg-hover);
+  color: var(--ecta-text);
+}
+
+.ecta-modal-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.ecta-sidebar {
+  width: 245px;
+  border-right: 1px solid var(--ecta-border);
+  display: flex;
+  flex-direction: column;
+  background: var(--ecta-bg-subtle);
+  flex-shrink: 0;
+}
+
+@media (max-width: 620px) {
+  .ecta-modal-content {
+    flex-direction: column;
+  }
+  .ecta-sidebar {
+    width: 100%;
+    max-height: 155px;
+    border-right: none;
+    border-bottom: 1px solid var(--ecta-border);
+  }
+}
+
+.ecta-sidebar-top {
+  padding: 10px;
+  border-bottom: 1px solid var(--ecta-border);
+  display: flex;
+  gap: 6px;
+}
+
+.ecta-sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.ecta-api-card {
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ecta-api-card:hover {
+  background: var(--ecta-bg-hover);
+}
+
+.ecta-api-card.is-selected {
+  background: var(--ecta-bg);
+  border-color: var(--ecta-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.ecta-api-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ecta-api-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecta-api-card-type {
+  font-size: 11px;
+  color: var(--ecta-text-secondary);
+  margin-top: 2px;
+}
+
+.ecta-api-card-Order {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ecta-icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--ecta-text-secondary);
+  cursor: pointer;
+  padding: 1px 4px;
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+.ecta-icon-btn:hover {
+  background: var(--ecta-bg-hover);
+  color: var(--ecta-text);
+}
+
+.ecta-sidebar-bottom {
+  padding: 8px 10px;
+  border-top: 1px solid var(--ecta-border);
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.ecta-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ecta-editor-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+}
+
+.ecta-form-row {
+  margin-bottom: 12px;
+}
+
+.ecta-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .ecta-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ecta-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--ecta-text);
+}
+
+.ecta-hint {
+  font-size: 11.5px;
+  color: var(--ecta-text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.ecta-input,
+.ecta-select,
+.ecta-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ecta-border);
+  background: var(--ecta-input-bg);
+  color: var(--ecta-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease;
+}
+
+.ecta-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+  min-height: 64px;
+}
+
+.ecta-input:focus,
+.ecta-select:focus,
+.ecta-textarea:focus {
+  border-color: var(--ecta-primary);
+}
+
+.ecta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.ecta-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--ecta-border);
+  background: var(--ecta-bg-subtle);
+  color: var(--ecta-text-secondary);
+  cursor: pointer;
+}
+
+.ecta-chip:hover {
+  border-color: var(--ecta-primary);
+  color: var(--ecta-primary);
+}
+
+.ecta-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.ecta-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.ecta-test-box {
+  margin: 0 18px 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  border: 1px solid var(--ecta-border);
+  background: var(--ecta-bg-subtle);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 110px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.ecta-test-box.is-ok {
+  background: var(--ecta-success-bg);
+  border-color: var(--ecta-success);
+}
+
+.ecta-test-box.is-err {
+  background: var(--ecta-danger-bg);
+  border-color: var(--ecta-danger);
+}
+
+.ecta-editor-footer {
+  padding: 10px 18px;
+  border-top: 1px solid var(--ecta-border);
+  background: var(--ecta-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecta-editor-footer-left,
+.ecta-editor-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
